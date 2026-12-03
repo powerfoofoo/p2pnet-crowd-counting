@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+*.pth
+*.pt
+*.ckpt
+/crowd_datasets/Shanghai/
+/crowd_datasets/SHANGHAI/
+/new_public_density_data/
+/demo/
+/output_demo/
+/weights/
+/ckpt/
+/log/
+/runs/
+/logs/run_log.txt
+/logs/events.*
+/logs/metrics_report/compare_plots/

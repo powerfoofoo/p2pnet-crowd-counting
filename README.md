@@ -26,12 +26,25 @@ The scores in Table 3 of our group report match the saved evaluation logs for al
 
 ## Project demo
 
-The 69-second recording shows the crowd-counting dashboard loading an image, running a model, and displaying the estimated count and the predicted points on the photo.
+The 69-second recording shows the group’s Streamlit crowd-counting dashboard loading an image, running a model, and displaying the estimated count and the predicted points on the photo.
 
 [Watch the P2PNet crowd-counting demo](https://drive.google.com/file/d/1ItWAdSB-kfsGQb2aXyi_XKvJ0nQ5pSfc/view)
 
-## Reproduction status
+## Code and results
 
-The group archive contains all three model implementations, trained checkpoints, evaluation scripts, and per-epoch logs. The checkpoint contents match the archive’s labels: baseline, feature fusion alone, and feature fusion with channel attention. The numbers above were checked against the saved logs. A fresh training or evaluation run has yet to be completed.
+- [Models](models/) contains the P2PNet baseline and the group’s two variants. [MSFF alone](models/p2pnet3.py) combines features across scales, while [MSFF with channel attention](models/p2pnet2.py) adds squeeze-and-excitation.
+- [Experiment scripts](project_scripts/) prepare the data and compare the models’ saved scores. [Per-epoch results](logs/metrics_report/) contain the three numeric logs behind the table.
+- [Inference script](run_test.py) runs a single image from the command line. The Streamlit dashboard is shown in the video, and its application source is absent from this archive.
 
-[Original P2PNet implementation](https://github.com/TencentYoutuResearch/CrowdCounting-P2PNet)
+## Run the command-line demo
+
+Install the dependencies in a Python environment, then provide a local checkpoint, an image, and its point annotation file.
+
+```bash
+python -m pip install -r requirements.txt
+python run_test.py --weight_path "weights/best_mae3.pth" --img_path "demo/image.jpg" --gt_path "demo/points.txt"
+```
+
+The script detects which model variant to use from the checkpoint. The public repository contains source code and numeric logs. It does not bundle the checkpoints, dataset images, annotations, or group report. The table was verified against the saved logs, and a fresh evaluation run is still pending.
+
+The project builds on the [original P2PNet implementation](https://github.com/TencentYoutuResearch/CrowdCounting-P2PNet). The upstream [license and notices](LICENSE) are included.
