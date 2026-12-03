@@ -24,6 +24,10 @@ Mean absolute error (MAE) is the average difference between the predicted count 
 
 The source is Table 3 of our group report. The report picked each model’s best epoch using test-set MAE, so the table shows the best observed test scores from those runs. We tested channel attention together with feature fusion, so the comparison leaves open how channel attention would perform on its own.
 
+## Project demo
+
+[Watch the P2PNet crowd-counting demo](https://drive.google.com/file/d/1ItWAdSB-kfsGQb2aXyi_XKvJ0nQ5pSfc/view)
+
 ## Reproduction status
 
 The baseline code is available locally. Reproducing the full comparison still requires the two modified model implementations, their matching checkpoints, and the evaluation logs. The report also lists a second error measure labeled “MSE.” The recovered baseline evaluator takes the square root, so this README uses MAE for the comparison while the metric implementation for the modified models is unverified.
