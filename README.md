@@ -24,10 +24,6 @@ Mean absolute error (MAE) is the average difference between the predicted count 
 
 The source is Table 3 of our group report. The report picked each model’s best epoch using test-set MAE, so the table shows the best observed test scores from those runs. We tested channel attention together with feature fusion, so the comparison leaves open how channel attention would perform on its own.
 
-## My contribution
-
-I helped write the group report, focusing on the introduction, problem statement, and project objectives. The experiments and results were produced by the group as part of AIT301 Advanced Machine Learning at Xiamen University Malaysia.
-
 ## Reproduction status
 
 The baseline code is available locally. Reproducing the full comparison still requires the two modified model implementations, their matching checkpoints, and the evaluation logs. The report also lists a second error measure labeled “MSE.” The recovered baseline evaluator takes the square root, so this README uses MAE for the comparison while the metric implementation for the modified models is unverified.
